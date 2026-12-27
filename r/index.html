@@ -3,15 +3,19 @@
 img{width:72px;height:72px}h1{color:#0f766e;font-size:22px}a.b{display:block;background:#0f766e;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:600;margin:18px 0}
 small{color:#6b7280}</style></head><body>
 <img src="../icona.png" alt=""><h1>Conferma per un gruppo di Blindo</h1>
-<p>Sto aprendo Blindo…</p>
+<p id="msg">Sto aprendo Blindo…</p>
 <a class="b" id="open" href="#">Apri in Blindo</a>
 <p><small>Se non si apre: installa o aggiorna Blindo (1.10.1 o successiva), poi tocca di nuovo il link nel messaggio.<br>Questa pagina non salva niente: i dati del link restano sul tuo dispositivo.</small></p>
 <script>
-var code=(location.hash||'').replace(/^#/,'');
+var h=(location.hash||'').replace(/^#/,'');
+var back=h.charAt(0)=='!';            // tornati qui: Blindo 1.10.1 non c'è su questo telefono
+var code=back?h.substring(1):h;
 var kind='r';
 var android=/Android/i.test(navigator.userAgent);
-var url=android?('intent://gruppo/'+kind+'/'+code+'#Intent;scheme=blindo;package=it.caretech.cassaforte;end')
+var here=location.href.split('#')[0]+'#!'+code;
+var url=android?('intent://gruppo/'+kind+'/'+code+'#Intent;scheme=blindo;package=it.caretech.cassaforte;S.browser_fallback_url='+encodeURIComponent(here)+';end')
                :('blindo://gruppo/'+kind+'/'+code);
 document.getElementById('open').href=url;
-if(code) setTimeout(function(){location.href=url},300);
+if(back){document.getElementById('msg').innerHTML='<b>Su questo telefono non c\u2019\u00e8 Blindo 1.10.1 o successiva.</b><br>Installa o aggiorna Blindo (chiedi lo zip a chi ti ha invitato), poi tocca di nuovo il link nel messaggio.';}
+else if(code) setTimeout(function(){location.href=url},300);
 </script></body></html>
