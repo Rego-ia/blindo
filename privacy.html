@@ -1,12 +1,17 @@
 <!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blindo – Informativa sulla privacy</title><style>body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#1f2937;line-height:1.6}h1{color:#0f766e}a{color:#0f766e}header{display:flex;align-items:center;gap:14px}header img{width:64px;height:64px}footer{margin-top:40px;font-size:13px;color:#6b7280}</style></head><body>
 <h1>Informativa sulla privacy di Blindo</h1>
-<p><i>Ultimo aggiornamento: 24 dicembre 2026</i></p>
+<p><i>Ultimo aggiornamento: 27 dicembre 2026</i></p>
 <h2>Che dati tratta Blindo</h2>
 <p>Blindo salva solo i dati che inserisci tu (voci, password, note, allegati). Prima di uscire dal dispositivo vengono cifrati con AES-256-GCM, con una chiave ricavata dalla tua password principale e dal tuo file chiave.</p>
 <h2>Dove vanno i dati</h2>
-<p>La cassaforte cifrata viene salvata soltanto nel servizio cloud che scegli tu (Dropbox, Microsoft OneDrive o Google Drive), nel tuo account. Blindo non ha server propri e non invia i tuoi dati all'autore né a terzi.</p>
+<p>La cassaforte cifrata viene salvata soltanto nel servizio cloud che scegli tu (Google Drive o Dropbox), nel tuo account. Blindo non ha server propri e non invia i tuoi dati all'autore né a terzi.</p>
 <h2>Dati di Google</h2>
 <p>Con Google Drive, Blindo chiede solo il permesso <code>https://www.googleapis.com/auth/drive.appdata</code>, cioè l'accesso alla cartella dati privata dell'app. Lo usa esclusivamente per leggere e scrivere il file cifrato della cassaforte e i suoi allegati cifrati. Non accede ad altri file del tuo Drive, non legge email, contatti o altri dati del tuo account Google e non usa i dati per pubblicità o altri scopi. L'uso dei dati ricevuti dalle API di Google rispetta le <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, compresi i requisiti di uso limitato (Limited Use).</p>
+<p>Solo se usi i <b>gruppi condivisi</b>, Blindo chiede anche il permesso <code>https://www.googleapis.com/auth/drive.file</code>: con questo crea la cartella “Blindo gruppi” nel tuo Drive e vede soltanto i file che crea lui lì dentro (i file cifrati del gruppo), che rende leggibili con un link alle persone che inviti. Anche questi file sono cifrati: senza la chiave del gruppo, che sta solo sui dispositivi delle persone del gruppo, non sono leggibili. Blindo non vede gli altri file del tuo Drive.</p>
+
+<h2>Gruppi condivisi e link di invito</h2>
+<p>I link di invito (rego-ia.github.io/blindo/i…) aprono solo l'app: la parte dopo il simbolo # non viene mai inviata al sito e la pagina non salva niente.</p>
+
 <p>Il token di accesso resta sul tuo dispositivo (sul PC protetto da Windows DPAPI). Puoi revocare l'accesso in qualsiasi momento da <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> oppure da Blindo, scollegando il servizio.</p>
 <h2>Altri servizi</h2>
 <p>Se attivi il controllo delle password trapelate, Blindo invia a Have I Been Pwned solo i primi 5 caratteri dell'impronta SHA-1 della password (k-anonimato): la password non esce mai dal dispositivo.</p>

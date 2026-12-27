@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blindo</title>
+<style>body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:520px;margin:40px auto;padding:0 20px;color:#1f2937;line-height:1.55;text-align:center}
+img{width:72px;height:72px}h1{color:#0f766e;font-size:22px}a.b{display:block;background:#0f766e;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:600;margin:18px 0}
+small{color:#6b7280}</style></head><body>
+<img src="../icona.png" alt=""><h1>Conferma per un gruppo di Blindo</h1>
+<p>Sto aprendo Blindo…</p>
+<a class="b" id="open" href="#">Apri in Blindo</a>
+<p><small>Se non si apre: installa o aggiorna Blindo (1.10.1 o successiva), poi tocca di nuovo il link nel messaggio.<br>Questa pagina non salva niente: i dati del link restano sul tuo dispositivo.</small></p>
+<script>
+var code=(location.hash||'').replace(/^#/,'');
+var kind='r';
+var android=/Android/i.test(navigator.userAgent);
+var url=android?('intent://gruppo/'+kind+'/'+code+'#Intent;scheme=blindo;package=it.caretech.cassaforte;end')
+               :('blindo://gruppo/'+kind+'/'+code);
+document.getElementById('open').href=url;
+if(code) setTimeout(function(){location.href=url},300);
+</script></body></html>
